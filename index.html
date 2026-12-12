@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusPak — Intercity Bus Fare &amp; Fog Checker (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">B</span> BusPak</div>
+  <p class="tagline">Rs 1,900 or Rs 3,610. Same motorway. — intercity bus fare &amp; fog checker for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every person and date shown here is invented for this UX concept demo. Fares were checked 11 Dec 2026 (Sastaticket/Bookme) or are labelled list prices — they are not a quote; confirm at booking, the price at booking is final. Fog status here is SAMPLE, not a live feed — call NHMP 130 (24h) for live advice.</p>
+</header>
+
+<nav class="tabs" aria-label="BusPak sections">
+  <button id="tab-fares" class="tab-btn active" data-tab="fares">Fares</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Planner</button>
+  <button id="tab-trips" class="tab-btn" data-tab="trips">Trips</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <section class="card" id="section-fares">
+    <p class="eyebrow">FARES — LAHORE → ISLAMABAD · 375 KM · M-2 · CHECKED 11 DEC 2026</p>
+    <h2>Rs 1,900 or Rs 3,610. Same motorway.</h2>
+    <p class="hint">December 2026, fog season. One seat Lahore to Islamabad costs Rs 1,900 on Skyways and Rs 3,610 on Daewoo Platinum. Pick your seats and compare every operator before you book.</p>
+    <div class="verify-row">
+      <label>Seats
+        <select id="fare-seats"></select>
+      </label>
+      <label>Operator / class
+        <select id="fare-operator"></select>
+      </label>
+      <button id="fare-btn">Compare fares</button>
+    </div>
+    <div id="fare-result"></div>
+    <p id="fare-summary" class="hint"></p>
+    <h3>Other routes (list prices, labelled)</h3>
+    <div id="routes-list"></div>
+    <div class="alert ok"><strong>HAMZA'S FAMILY — 4 SEATS, RS 6,840 APART</strong><p>Hamza Tariq, 29, Lahore, travelling Sat 12 Dec with his family of 4, needs Islamabad by evening. Skyways 4 × Rs 1,900 = Rs 7,600. Daewoo Platinum 4 × Rs 3,610 = Rs 14,440. Same M-2 — Rs 6,840 apart. Return: Rs 15,200 vs Rs 28,880, Rs 13,680 apart.</p></div>
+  </section>
+
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">FOG PLANNER — SAT 12 DEC 2026 · SAMPLE STATUS</p>
+    <h2>Fog closes the M-2. Leave at 10.</h2>
+    <p class="hint">On 4 Dec 2026 NHMP closed the M-2 (Lahore–Kot Momin), M-3, M-4, M-5 (Multan–Zahir Pir) and M-11 (Lahore–Sambrial) for a fifth day running; sections close at night and reopen mid-morning (~10:20am). NHMP advice: travel 10am–6pm, helpline 130 (24h). Pick a departure for its verdict.</p>
+    <div class="verify-row">
+      <label>Departure
+        <select id="planner-time"></select>
+      </label>
+      <button id="planner-btn">Check departure</button>
+    </div>
+    <div id="planner-result"></div>
+    <p id="planner-summary" class="hint"></p>
+    <div class="alert warn"><strong>BEFORE YOU LEAVE — CALL 130</strong><p>NHMP helpline 130 runs 24 hours; advisory at nhmp.gov.pk/travel-advisory. Visibility was 0–50m on parts of the national highway on 5 Dec 2026, and the M-1 Peshawar–Swabi was also closed. This planner's fog status is sample, not live.</p></div>
+  </section>
+
+  <section class="card" id="section-trips" style="display:none">
+    <p class="eyebrow">MY TRIPS — BOOKING TRACKER · SAMPLE</p>
+    <h2>Your trip, one screen.</h2>
+    <p class="hint">Hamza's sample booking: Sat 12 Dec, 10:00 AM, Lahore → Islamabad, 4 seats on Skyways Executive Plus, Rs 7,600, arrive ~2:30 PM. Terminal Faizabad, next to Metro.</p>
+    <div id="trips-list"></div>
+    <div class="alert risk"><strong>WRONG TERMINAL IS TRAP #5</strong><p>Daewoo: Thokar Niaz Baig Lahore (Kalma Chowk shuttle), Rawalpindi Jhangi Sayyedan (G-7 shuttle). Faisal Movers: near Chowk Yateem Khana Lahore; Faizabad / I-8 / 26 Number in the twin cities. Skyways: Faizabad. Daewoo helpline 111-007-008.</p></div>
+    <h3>Before you travel — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+  </section>
+
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · FARE QUIZ</p>
+    <h2>Spot the trap. Before you pay.</h2>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 means you know the traps before the terminal.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Know your route</h3>
+    <div id="facts-strip"></div>
+    <div class="alert ok"><strong>OFFICIAL COUNTERS AND APPS ONLY — NEVER SHARE OTP</strong><p>This demo is a guide, not a booking service. Fares checked 11 Dec 2026 or labelled list prices — confirm at booking. Fog status is sample; call NHMP 130 for live advice.</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>BusPak is an unofficial UX concept by Muhammad Abbas Khan — not a booking service, and not affiliated with any operator named here. All people and dates are sample data. Fares checked 11 Dec 2026 (Skyways Rs 1,900; Faisal Movers Luxury Rs 2,000–2,150; Daewoo Luxury Rs 2,250 off-peak / Rs 2,750 daytime; Daewoo Platinum Rs 3,570–3,610) or labelled list prices — confirm at booking.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
