@@ -6,7 +6,7 @@ BusPak is an intercity bus fare and fog checker for Pakistan. December 2026, fog
 
 **Live demo:** https://abbasmomand98-jpg.github.io/buspak-intercity-bus-fare-checker/
 **Code:** https://github.com/abbasmomand98-jpg/buspak-intercity-bus-fare-checker
-**Case study:** BEHANCE_URL_PLACEHOLDER
+**Case study:** https://www.behance.net/gallery/259842143/BusPak-Intercity-Bus-Fare-Fog-Checker-(UX-Concept)
 
 ## The sample story
 
